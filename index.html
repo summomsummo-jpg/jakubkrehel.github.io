@@ -1,10 +1,52 @@
 <!DOCTYPE html>
-<html>
-<title>HTML Tutorial</title>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- frame-src нужен для предпросмотра cv.pdf в модальном окне -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'self'">
+  <title>данила аракелов</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
 <body>
 
-<h1>This is a heading</h1>
-<p>This is a paragraph.</p>
+  <!-- Шапка подгружается из header.html через data-include (script.js) -->
+  <header class="header" data-include="header.html"></header>
+
+  <main class="main">
+    <!-- Интро в первой колонке: 64px от шапки, 40px до галереи -->
+    <div class="grid intro">
+      <p class="intro__text">продуктовый дизайн больше пяти лет.<br> staff product designer в emcd — майнинг-пул <br>и платформа мониторинга asic. веду monitoring,<br> white label и firmware.</p>
+      <p class="intro__text">дизайнер в ovechat, ai-стартапе: собрал <br>визуальный язык агрегатора моделей, с нуля <br>построил дизайн-систему, вместе с продактом <br>наполнял бэклог и помогал младшим дизайнерам.</p>
+    </div>
+
+    <!-- Галерея: 15 карточек, пропорции 467×370, ширина по колонке -->
+    <div class="grid gallery">
+      <div class="card"><img class="card__img" src="pictures/pic-01.png" width="1868" height="1480" alt=""></div>
+      <div class="card"><img class="card__img" src="pictures/pic-02.png" width="1864" height="1480" alt=""></div>
+      <div class="card"><img class="card__img" src="pictures/pic-03.png" width="1868" height="1480" alt=""></div>
+      <div class="card"><img class="card__img" src="pictures/pic-05.png" width="1868" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-06.png" width="1864" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-07.png" width="1401" height="1110" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-08.png" width="1864" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-10.png" width="1864" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-11.png" width="1868" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-13.png" width="1868" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-15.png" width="1398" height="1110" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-17.png" width="1868" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-19.png" width="1868" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-20.png" width="1864" height="1480" alt="" loading="lazy"></div>
+      <div class="card"><img class="card__img" src="pictures/pic-21.png" width="1868" height="1480" alt="" loading="lazy"></div>
+    </div>
+  </main>
+
+  <!-- Подвал подгружается из footer.html через data-include (script.js) -->
+  <footer class="footer" data-include="footer.html"></footer>
 
 </body>
 </html>

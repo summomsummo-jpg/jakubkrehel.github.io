@@ -1,0 +1,407 @@
+/* ===== Шрифт ===== */
+/* Вариативный Geist: диапазон весов 100–900, поэтому нестандартный вес 429 работает точно */
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Токены ===== */
+:root {
+  --margin: 10px;              /* внешний отступ контейнера */
+  --gutter: 10px;              /* расстояние между колонками */
+  --columns: 3;                /* количество колонок сетки */
+
+  --header-height: 58px;
+  --menu-gap: 16px;            /* расстояние между пунктами меню и сущностями справа */
+
+  --gap-header-text: 64px;     /* от шапки до текста */
+  --gap-text-gallery: 40px;    /* от текста до галереи */
+  --gap-gallery-footer: 80px;  /* от галереи до подвала */
+  --footer-text-gap: 165px;    /* от верхнего текста подвала до нижнего */
+  --footer-photo-size: 225px;  /* квадрат под картинку в подвале */
+  --footer-photo-gap: 20px;    /* от картинки до блока контактов */
+
+  --viewer-blur: 56px;         /* размытие фона просмотрщика */
+  --viewer-btn-blur: 200px;    /* размытие под кнопками просмотрщика */
+  --viewer-gap: 40px;          /* от края картинки до кнопок */
+  --viewer-height: 85vh;       /* высота картинки в просмотрщике */
+  --viewer-pad: 40px;          /* гарантированные поля от краёв экрана */
+  --viewer-reserve: 340px;     /* запас по ширине: две кнопки + два отступа + поля */
+  --card-ratio: 467 / 370;     /* пропорции блока под картинку */
+  --card-radius: 4px;
+
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size: 14px;
+  --font-weight: 429;
+  --line-height: 20px;
+  --letter-spacing: -0.005em;  /* -0.5% от размера шрифта */
+
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-hover: #808080;      /* серый — только на ховере ссылок */
+  --color-surface: #f5f5f5;
+}
+
+/* ===== База ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Заголовки наследуют типографику body — единый шрифт на всём сайте */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* ===== Шапка ===== */
+/* Липкая: остаётся сверху при скролле. Без границ, теней и фильтров — только белый фон */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+}
+
+/* 3 колонки, gutter 10px, фиксированная высота 58px */
+.header__inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  align-items: center;
+  height: var(--header-height);
+  padding: 0 var(--margin);
+  text-transform: lowercase;
+}
+
+/* Колонка 1: ссылки по левому краю, интервал 16px */
+.header__nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--menu-gap);
+}
+
+.header__link {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+/* Серый цвет ссылок в шапке и подвале — только на ховере */
+.header__link:hover,
+.footer__link:hover {
+  color: var(--color-hover);
+}
+
+/* Колонка 3: три отдельные сущности по правому краю, интервал 16px */
+.header__meta {
+  grid-column: 3;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--menu-gap);
+  color: var(--color-text);
+}
+
+/* ===== Контент ===== */
+.main {
+  flex: 1;                     /* прижимает подвал к низу на коротких страницах */
+  margin: 0 var(--margin);
+  padding-top: var(--gap-header-text);
+}
+
+/* Сетка: 3 равные колонки, растянутые по высоте, gutter 10px */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: var(--gutter);
+  align-items: stretch;
+}
+
+.intro {
+  margin-bottom: var(--gap-text-gallery);
+}
+
+.intro__text {
+  margin: 0;
+}
+
+/* Блок под картинку: ширина по колонке, высота из пропорций 467×370 */
+.card {
+  aspect-ratio: var(--card-ratio);
+  border-radius: var(--card-radius);
+  background: var(--color-surface);
+  overflow: hidden;            /* обрезает картинку по скруглению */
+}
+
+.card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+/* ===== Подвал ===== */
+.footer {
+  padding: var(--gap-gallery-footer) var(--margin) var(--margin);
+}
+
+/* Нижний текст прижат к низу колонки: отступ 165px от верхнего задаёт высоту подвала */
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer__text {
+  margin: 0;
+}
+
+/* Перенос строки нужен только в мобилке */
+.footer__br {
+  display: none;
+}
+
+.footer__text--bottom {
+  margin-top: var(--footer-text-gap);
+}
+
+/* Колонка 2: квадратная картинка и блок контактов справа от неё */
+.footer__contacts {
+  display: flex;
+  gap: var(--footer-photo-gap);
+}
+
+.footer__photo {
+  flex: none;
+  width: var(--footer-photo-size);
+  height: var(--footer-photo-size);
+  border-radius: var(--card-radius);
+  background: var(--color-surface);
+  overflow: hidden;            /* обрезает аватар по скруглению */
+}
+
+.footer__photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* «контакты» сверху, ссылки прижаты к низу подвала */
+.footer__contacts-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footer__nav {
+  display: flex;
+  gap: var(--menu-gap);
+}
+
+.footer__link {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+/* Колонка 3: «2026» сверху, «//» снизу, по правому краю */
+.footer__meta {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* ===== Предпросмотр PDF ===== */
+.pdf-modal {
+  width: min(900px, 92vw);
+  height: min(90vh, 1200px);
+  padding: 0;
+  border: none;
+  border-radius: var(--card-radius);
+  background: var(--color-bg);
+}
+
+.pdf-modal::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.pdf-modal__close {
+  display: block;
+  margin-left: auto;
+  padding: var(--margin);
+  border: none;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.pdf-modal__frame {
+  display: block;
+  width: 100%;
+  height: calc(100% - 40px);   /* минус высота строки с кнопкой закрытия */
+  border: none;
+}
+
+/* ===== Просмотрщик картинок (десктоп) ===== */
+.viewer {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgb(0 0 0 / 0.2);
+  backdrop-filter: blur(var(--viewer-blur));
+}
+
+.viewer[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer::backdrop {
+  background: none;            /* затемнение и блюр даёт сам диалог */
+}
+
+/* Композиция «кнопка — картинка — кнопка»: ширина по содержимому */
+.viewer__inner {
+  display: flex;
+  align-items: center;         /* кнопки по центру относительно картинки */
+  gap: var(--viewer-gap);
+}
+
+/*
+ * Размер картинки задан явно, а не через растяжение: тогда границы элемента
+ * совпадают с границами изображения и отступ до кнопок ровно 40px.
+ * Высота — по экрану, но не настолько, чтобы композиция вылезла за ширину окна.
+ */
+.viewer__img {
+  flex: none;
+  height: min(
+    var(--viewer-height),                                              /* желаемый размер */
+    calc(100vh - 2 * var(--viewer-pad)),                               /* не упирается сверху и снизу */
+    calc((100vw - var(--viewer-reserve)) / (467 / 370))                /* не упирается в кнопки и края */
+  );
+  width: auto;
+  aspect-ratio: var(--card-ratio);
+  object-fit: contain;         /* пропорции картинки не искажаются */
+}
+
+.viewer__btn {
+  flex: none;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--card-radius);
+  /* «аутсайд» — обводка рисуется снаружи бокса, поэтому outline, а не border */
+  outline: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.2);
+  backdrop-filter: blur(var(--viewer-btn-blur));
+  font: inherit;
+  letter-spacing: inherit;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* ===== Адаптив ===== */
+/* Схлопывается только контентная сетка — шапка остаётся высотой 58px */
+@media (max-width: 768px) {
+  :root {
+    --columns: 1;
+  }
+
+  /* В мобилке подпись «данила аракелов // 2026» скрыта — остаются только ссылки */
+  .header__meta {
+    display: none;
+  }
+
+  /*
+   * Мобильный подвал: аватар → 20px → текст → 12px → ссылки.
+   * Порядок задан через order, а display: contents поднимает вложенные
+   * аватар и ссылки на уровень флекс-контейнера — разметка не дублируется.
+   */
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer__contacts,
+  .footer__contacts-col {
+    display: contents;
+  }
+
+  .footer__photo {
+    order: 1;
+  }
+
+  .footer__col {
+    order: 2;
+    display: block;
+    margin-top: 20px;
+  }
+
+  /* Два абзаца сливаются в одну фразу */
+  .footer__text {
+    display: inline;
+  }
+
+  .footer__br {
+    display: inline;
+  }
+
+  .footer__text--bottom {
+    margin-top: 0;
+  }
+
+  .footer__nav {
+    order: 3;
+    margin-top: 12px;
+  }
+
+  /* «контакты», «2026» и «//» в мобилке не нужны */
+  .footer__contacts-col > .footer__text,
+  .footer__meta {
+    display: none;
+  }
+
+  /* Просмотрщик — только десктоп */
+  .viewer,
+  .viewer[open] {
+    display: none;
+  }
+
+  .card__img {
+    cursor: default;
+  }
+}

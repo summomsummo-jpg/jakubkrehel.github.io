@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Страница</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="header" data-include="header.html"></header>
+
+  <main class="main">
+    <h1 class="title">Вторая страница</h1>
+    <p>Использует ту же шапку и подвал — они подключены из общих файлов.</p>
+
+    <div class="grid">
+      <section class="col">
+        <h2 class="col__title">Блок 1</h2>
+        <p>Содержимое блока.</p>
+      </section>
+      <section class="col">
+        <h2 class="col__title">Блок 2</h2>
+        <p>Содержимое блока.</p>
+      </section>
+      <section class="col">
+        <h2 class="col__title">Блок 3</h2>
+        <p>Содержимое блока.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" data-include="footer.html"></footer>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "данила аракелов",
+  "short_name": "данила аракелов",
+  "icons": [
+    { "src": "favicon-16x16.png", "sizes": "16x16", "type": "image/png" },
+    { "src": "favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "favicon.ico", "sizes": "48x48", "type": "image/x-icon" }
+  ],
+  "start_url": ".",
+  "display": "browser"
+}
